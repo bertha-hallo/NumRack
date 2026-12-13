@@ -17,11 +17,13 @@ npm run dev
 npm run build
 ```
 
-The app runs at `http://localhost:5173/` and proxies `/api` and `/health` to the MathMate AI server at `http://localhost:3001/` (`mathtutorai/server`). Start the server first, then this app.
+The app runs at `http://localhost:5173/`. Note upload (PDF/TXT extraction) is served by one of two backends in this repo, both sharing `shared/extractText.js`:
+
+**Option A — Express (`server/`, local dev):** the Vite dev server proxies `/api` and `/health` to `http://localhost:3001/`, so start the server first, then this app.
 
 ```bash
-# terminal 1 — AI backend (GROQ_API_KEY lives only here)
-cd ../mathtutorai/server
+# terminal 1 — notes backend
+cd server
 npm install
 npm run dev
 
@@ -29,7 +31,9 @@ npm run dev
 npm run dev
 ```
 
-The shared GitHub repo is [NumRack](https://github.com/bertha-hallo/NumRack). Put this frontend at the repo root and `mathtutorai/server` in `server/`. NumRack must use the same `GROQ_API_KEY` as `mathtutorai/server/.env` (never put the key in React). Override the backend URL with `VITE_API_TARGET` if needed.
+**Option B — Netlify Functions (`netlify/functions/`, production):** `netlify.toml` redirects `/api/notes` and `/health` to the functions. Run everything together with `npx netlify dev` instead of `npm run dev` (no need for the `:3001` server).
+
+`GROQ_API_KEY` (for the chat/practice AI backend) must never be in React or a `VITE_*` variable — keep it in `server/.env` or the Netlify env settings. Override the backend URL with `VITE_API_TARGET` if needed.
 
 ## Features
 
@@ -81,6 +85,12 @@ frontend/
 │       ├── Chat.jsx      # Tutor conversation
 │       ├── Practice.jsx  # Practice questions
 │       └── Notes.jsx     # Notes upload
+├── shared/
+│   │   └── extractText.js  # PDF/TXT extraction used by both backends
+├── server/               # Express backend (Option A): POST /api/notes, GET /health
+├── netlify/
+│   └── functions/        # Netlify backend (Option B): notes.js, health.js
+├── netlify.toml          # /api/notes + /health redirects to functions
 ├── package.json
 ├── vite.config.js        # Dev server + API proxy
 ├── tailwind.config.js    # Design tokens
@@ -135,10 +145,10 @@ Response: `{ "correct": boolean, "feedback": "string" }`
 
 ## Integration Notes
 
-1. The Vite dev server proxies `/api` requests to `http://localhost:3001`
-2. PDF/TXT extraction is Person 3 (`POST /api/notes`). Paste is still handled in the UI.
+1. The Vite dev server proxies `/api` requests to `http://localhost:3001` (Express in `server/`); in production Netlify redirects them to `netlify/functions/`
+2. PDF/TXT extraction is `POST /api/notes` in both backends, sharing `shared/extractText.js`. Paste is handled in the UI. Max file 5MB; scanned PDFs with no selectable text return 422 `{error}`
 3. Session memory is managed server-side per `sessionId`
-4. Max notes size: 12,000 characters (truncated client-side for paste)
+4. Max notes size: 12,000 characters (truncated client-side for paste, and server-side for uploads)
 
 ## Person 1 Deliverables ✓
 
