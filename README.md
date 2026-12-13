@@ -1,19 +1,52 @@
-# NumRack
-A Chatbot that teaches Maths 
+# MathMate AI (Person 2)
 
-# React + Vite
+Groq mathematics tutor for MathMate. This is the AI module only.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Person 3 mounts it on their Express server. Person 1’s React app calls `/api/chat` and `/api/practice/*`.
 
-Currently, two official plugins are available:
+## What this repo is
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Groq client (`GROQ_API_KEY` in environment, never in the frontend)
+- Tutor system prompt (step-by-step teaching)
+- Session memory
+- Practice question generation and marking
+- `createAiRouter()` for Person 3 to attach at `/api`
 
-## React Compiler
+## What this repo is not
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- No Express `listen` / CORS / `/health` (Person 3)
+- No PDF/TXT upload or `pdf-parse` (Person 3)
+- No React UI (Person 1)
+- No `.env` file (copy `.env.example` locally; do not push keys)
 
-## Expanding the ESLint configuration
+## Install
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run check
+```
+
+## Person 3 integration
+
+```js
+const { createAiRouter } = require("./src/ai");
+app.use("/api", createAiRouter());
+```
+
+Set `GROQ_API_KEY` (and optionally `GROQ_MODEL`, `GROQ_MAX_TOKENS`) in Person 3’s `.env`.
+
+### API
+
+**POST /api/chat**  
+`{ sessionId, message, studentName?, mode?, notesContext? }`  
+→ `{ reply, meta: { usedNotes } }`
+
+`notesContext` is plain text Person 3 extracted. This module does not parse files.
+
+**POST /api/practice/generate**  
+`{ sessionId, topic?, count?, notesContext? }`  
+→ `{ questions: [{ id, question, answer, explanation }] }`
+
+**POST /api/practice/check**  
+`{ sessionId, questionId?, question, correctAnswer, studentAnswer }`  
+→ `{ correct, feedback }`
