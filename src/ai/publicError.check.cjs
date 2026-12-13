@@ -1,4 +1,4 @@
-const { publicErrorMessage } = require("./groq");
+const { publicErrorMessage } = require("./groq.cjs");
 
 const dump =
   'Groq request failed: 429 {"error":{"message":"OTPM qwen/qwen3.8-27b org_01"}}';
