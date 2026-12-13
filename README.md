@@ -1,6 +1,6 @@
-# MathMate Frontend
+# NumRack Frontend
 
-**MathMate –  Where Maths clicks not just calculate**
+**NumRack –  Where Maths clicks not just calculate**
 
 An interactive mathematics learning platform that allows students to learn at their own pace, ask questions, upload class notes, and receive personalized, step-by-step mathematics lessons.
 

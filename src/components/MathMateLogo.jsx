@@ -20,9 +20,9 @@ export default function MathMateLogo({
   const { mark, title } = SIZES[size] || SIZES.sm
   const lockup = (
     <div className="flex items-center gap-2.5">
-      <MascotMark size={mark} mood="idle" title="MathMate" />
+      <MascotMark size={mark} mood="idle" title="NumRack" />
       <span className={`font-display font-bold text-ink leading-none tracking-tight ${title}`}>
-        MathMate
+        NumRack
       </span>
     </div>
   )

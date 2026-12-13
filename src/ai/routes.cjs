@@ -233,7 +233,7 @@ async function processPracticeCheck(body = {}) {
     throw new HttpError(400, "studentAnswer is required");
   }
 
-  const systemContent = `You are MathMate marking a student's practice answer. Be gentle and educational. Judge method, not only formatting. Secondary school level.`;
+  const systemContent = `You are NumRack marking a student's practice answer. Be gentle and educational. Judge method, not only formatting. Secondary school level.`;
 
   const userContent = `Question (id: ${questionId || "unknown"}):
 ${question}

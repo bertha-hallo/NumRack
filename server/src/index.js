@@ -32,5 +32,5 @@ app.use((err, _req, res, _next) => {
 })
 
 app.listen(PORT, () => {
-  console.log(`MathMate server listening on http://localhost:${PORT}`)
+  console.log(`NumRack server listening on http://localhost:${PORT}`)
 })

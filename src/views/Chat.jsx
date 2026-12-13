@@ -367,7 +367,7 @@ export default function Chat({
             ))}
 
             {busy && messages[messages.length - 1]?.role !== 'tutor' && (
-              <div className="flex gap-2.5 sm:gap-3 items-start animate-fade-in" role="status" aria-label="MathMate is typing">
+              <div className="flex gap-2.5 sm:gap-3 items-start animate-fade-in" role="status" aria-label="NumRack is typing">
                 <Avatar size={32} mood="thinking" className="mt-0.5" />
                 <div className="chat-typing" aria-hidden="true">
                   <span />

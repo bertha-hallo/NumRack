@@ -17,7 +17,7 @@ const LESSON_STEPS = [
   },
   {
     title: 'Follow the steps',
-    text: 'MathMate works through the method with you. It never just hands over the answer.',
+    text: 'NumRack works through the method with you. It never just hands over the answer.',
   },
   {
     title: 'Practice',
@@ -39,7 +39,7 @@ function Delay({ ms, children, className = '' }) {
 
 function HeroDemo() {
   return (
-    <div className="sheet p-4 sm:p-6 w-full" aria-label="Example of a MathMate lesson">
+    <div className="sheet p-4 sm:p-6 w-full" aria-label="Example of a NumRack lesson">
       <div className="flex justify-end mb-4">
         <div className="bg-leaf text-on-leaf rounded-2xl rounded-br-md px-4 py-2.5">
           Help me factor <MathText text="$x^2 - 9$" />
@@ -50,7 +50,7 @@ function HeroDemo() {
         <Avatar size={32} mood="happy" className="mt-0.5" />
         <div className="flex-1 min-w-0">
           <p className="text-sm text-ink-soft mb-1">
-            <span className="font-semibold text-ink">MathMate</span>
+            <span className="font-semibold text-ink">NumRack</span>
           </p>
           <div className="tutor-text bg-paper-raised border border-graph rounded-2xl rounded-tl-md px-4 sm:px-5 py-3">
             <Delay ms={500} className="block">
@@ -111,7 +111,7 @@ export default function Home({ onStart }) {
               A maths tutor that shows its working.
             </h1>
             <p className="mt-4 text-lg sm:text-xl text-ink-soft max-w-[32rem] leading-relaxed">
-              Ask about homework or a topic you missed. MathMate walks through every step, teaches from your class notes, and marks your practice answers.
+              Ask about homework or a topic you missed. NumRack walks through every step, teaches from your class notes, and marks your practice answers.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Button variant="primary" onClick={onStart} className="!px-7 !py-3 text-base">
@@ -227,7 +227,7 @@ export default function Home({ onStart }) {
               <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight">
                 Ready when you are.
               </h2>
-              <p className="mt-3 text-lg text-ink-soft">Tell MathMate your name and ask your first question.</p>
+              <p className="mt-3 text-lg text-ink-soft">Tell NumRack your name and ask your first question.</p>
             </div>
             <Button variant="primary" onClick={onStart} className="!px-7 !py-3 text-base">
               Start learning

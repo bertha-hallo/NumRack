@@ -56,7 +56,7 @@ export default function MascotMark({
   size = 44,
   mood = 'idle',
   className = '',
-  title = 'MathMate',
+  title = 'NumRack',
   decorative = false,
 }) {
   const dim = SIZE_CLASS[size] || SIZE_CLASS[44]

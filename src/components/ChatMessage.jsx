@@ -162,7 +162,7 @@ export default function ChatMessage({
       <Avatar size={32} mood={avatarMood} className="mt-0.5 flex-shrink-0" />
       <div className="flex-1 min-w-0">
         <p className="text-sm text-ink-soft mb-1">
-          <span className="font-semibold text-ink">MathMate</span>
+          <span className="font-semibold text-ink">NumRack</span>
           {time && <span>, {time}</span>}
         </p>
         <div className="tutor-text bg-paper-raised border border-graph rounded-2xl rounded-tl-md pl-3.5 pr-3.5 sm:pl-5 sm:pr-5 py-3">

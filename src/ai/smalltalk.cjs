@@ -71,13 +71,13 @@ function casualReply(text, studentName) {
     return `Got it${name}. Send a question whenever you're ready.`;
   }
   if (/name/.test(t) || /who are you/.test(t)) {
-    return `I'm MathMate, your maths tutor${name ? ` — nice to meet you, ${studentName}` : ""}. How are you, and what shall we look at today?`;
+    return `I'm NumRack, your maths tutor${name ? ` — nice to meet you, ${studentName}` : ""}. How are you, and what shall we look at today?`;
   }
   if (/how are you|how's it going|hows it going|how r you/.test(t)) {
     return `I'm doing well${name}, thanks for asking. Ready when you are — a homework question, a topic that didn't click, or just a chat first.`;
   }
 
-  return `Hi${name}! I'm MathMate. We can have a quick chat, then jump into any maths you want — homework, a topic you missed, or a step that didn't click. How are you today?`;
+  return `Hi${name}! I'm NumRack. We can have a quick chat, then jump into any maths you want — homework, a topic you missed, or a step that didn't click. How are you today?`;
 }
 
 module.exports = { isCasualChat, casualReply };
