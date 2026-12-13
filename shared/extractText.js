@@ -1,11 +1,14 @@
 /**
- * Shared notes text extraction for the Express server and Netlify function.
+ * Shared notes text extraction for the Express server and the Vercel function.
  * Pure logic only: buffer + fileName in, { text, fileName, warning } out.
  * Throws NotesError with an HTTP status the adapters map straight to a response.
  */
 import { PDFParse } from 'pdf-parse'
 
-export const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB
+// 4MB: safely under Vercel's 4.5MB function request-body cap (Hobby plan).
+// Raise together with the 20MiB beta (Pro + 4GB memory) if ever needed.
+export const MAX_FILE_SIZE = 4 * 1024 * 1024 // 4MB
+export const MAX_FILE_SIZE_MB = MAX_FILE_SIZE / (1024 * 1024)
 export const MAX_TEXT_CHARS = 12000
 
 export class NotesError extends Error {
@@ -59,7 +62,7 @@ export async function extractNotesText({ buffer, fileName }) {
     throw new NotesError('The uploaded file is empty.', 400)
   }
   if (bytes.length > MAX_FILE_SIZE) {
-    throw new NotesError('File exceeds the 5MB limit.', 413)
+    throw new NotesError(`File exceeds the ${MAX_FILE_SIZE_MB}MB limit.`, 413)
   }
 
   const ext = extensionOf(name)

@@ -8,8 +8,21 @@ const TIMEOUT_MS = 45000
 const BUSY_MESSAGE = 'The tutor is busy. Wait a moment and try again.'
 const GENERIC_MESSAGE = "The tutor couldn't complete that request. Please try again."
 
+/** Unwrap nested provider error objects ({error:{message}}) to a string. */
+function errorTextOf(value) {
+  let cur = value
+  for (let depth = 0; depth < 4 && cur && typeof cur === 'object'; depth += 1) {
+    const next = cur.message ?? cur.error ?? cur.detail ?? null
+    if (next === cur || next === null || next === undefined) break
+    cur = next
+  }
+  if (typeof cur === 'string') return cur
+  if (Array.isArray(cur)) return cur.map((part) => errorTextOf(part)).filter(Boolean).join(' ')
+  return ''
+}
+
 export function sanitizePublicError(message, fallback = GENERIC_MESSAGE) {
-  const s = String(message || '').trim()
+  const s = errorTextOf(message).trim()
   const fb = String(fallback || GENERIC_MESSAGE)
   const dump =
     /groq|rate_limit|otpm|qwen\/|org_01|max_tokens|service tier|on_demand|tokens per minute|openai|api[_ ]?key|request too large|expected output tokens/i.test(

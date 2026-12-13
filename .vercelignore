@@ -1,0 +1,3 @@
+# Express server is local-dev only (Vite proxy -> :3001).
+# Vercel deploys the Vite build + api/ functions; keep its secrets/node_modules out.
+server/

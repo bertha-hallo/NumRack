@@ -27,7 +27,9 @@ export function handleNotesUpload(req, res, next) {
       return res.status(err.status).json({ error: err.message })
     }
     if (err.code === 'LIMIT_FILE_SIZE') {
-      return res.status(413).json({ error: 'File exceeds the 5MB limit.' })
+      return res
+        .status(413)
+        .json({ error: `File exceeds the ${MAX_FILE_SIZE / (1024 * 1024)}MB limit.` })
     }
     return res.status(400).json({ error: 'Please upload a PDF or TXT file.' })
   })

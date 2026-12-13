@@ -18,6 +18,15 @@ describe('sanitizePublicError', () => {
     expect(out).not.toContain('{')
   })
 
+  it('never renders [object Object] for object-shaped errors', () => {
+    expect(sanitizePublicError({ message: 'Needs a message' })).toBe('Needs a message')
+    expect(sanitizePublicError({ error: { message: 'Nested provider error' } })).toBe(
+      'Nested provider error'
+    )
+    expect(sanitizePublicError({ error: {} })).not.toBe('[object Object]')
+    expect(sanitizePublicError({ foo: 'bar' })).not.toBe('[object Object]')
+  })
+
   it('keeps short student-safe messages', () => {
     expect(sanitizePublicError("Couldn't generate questions. Please try again.")).toBe(
       "Couldn't generate questions. Please try again."

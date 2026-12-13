@@ -60,7 +60,7 @@ describe('extractNotesText', () => {
     ).rejects.toMatchObject({ status: 400 })
   })
 
-  it('rejects files over 5MB', async () => {
+  it('rejects files over the size limit', async () => {
     await expect(
       extractNotesText({ buffer: new Uint8Array(MAX_FILE_SIZE + 1), fileName: 'big.txt' })
     ).rejects.toMatchObject({ status: 413 })
