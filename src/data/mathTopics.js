@@ -1,0 +1,77 @@
+/**
+ * Main maths topics and subtopics for topic picker
+ */
+
+export const MATH_TOPICS = [
+  {
+    id: 'arithmetic',
+    label: 'Arithmetic & Number Sense',
+    description: 'Counting, operations, fractions, money & time',
+    symbol: '½',
+    subscript: null,
+    accent: 'lemon',
+    subtopics: [
+      'Counting',
+      'Place value',
+      'Addition & subtraction',
+      'Multiplication & division',
+      'Fractions',
+      'Decimals',
+      'Percentages',
+      'Ratios & proportions',
+      'Money',
+      'Time',
+    ],
+  },
+  {
+    id: 'algebra',
+    label: 'Algebra',
+    description: 'Expressions, equations, functions & patterns',
+    symbol: 'x',
+    subscript: '²',
+    accent: 'leaf',
+    subtopics: [
+      'Expressions',
+      'Equations',
+      'Inequalities',
+      'Polynomials',
+      'Exponents',
+      'Surds',
+      'Functions',
+      'Relations',
+      'Patterns',
+    ],
+  },
+  {
+    id: 'geometry-trigonometry',
+    label: 'Geometry & Trigonometry',
+    description: 'Shapes, measure, transformations & trig',
+    symbol: '△',
+    subscript: null,
+    accent: 'blue',
+    subtopics: [
+      '2D shapes',
+      '3D shapes',
+      'Lines & angles',
+      'Perimeter & area',
+      'Surface area & volume',
+      'Transformations',
+      'Bearings & vectors',
+      'Trigonometric functions & identities',
+    ],
+  },
+  {
+    id: 'data-probability-statistics',
+    label: 'Data, Probability & Statistics',
+    description: 'Graphs, stats, distributions & chance',
+    symbol: 'Σ',
+    subscript: null,
+    accent: 'coral',
+    subtopics: [
+      'Collecting & graphing data',
+      'Descriptive statistics',
+      'Distributions & variability',
+      'Probability & chance',
+    ],
+  },
+]
